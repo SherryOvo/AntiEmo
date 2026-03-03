@@ -1,0 +1,14 @@
+[
+    {
+        "merged": "com.yijunhao.emowear-merged_res-55:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.yijunhao.emowear-main-57:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "com.yijunhao.emowear-merged_res-55:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.yijunhao.emowear-main-57:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.yijunhao.emowear-merged_res-55:/drawable_cover.png.flat",
+        "source": "com.yijunhao.emowear-main-57:/drawable/cover.png"
+    }
+]

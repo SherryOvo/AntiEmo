@@ -1,0 +1,19 @@
+<lint-module
+    format="1"
+    dir="C:\Users\sherry\Desktop\emoapp\emoapp\app"
+    name=":app"
+    type="APP"
+    maven="emoapp:app:unspecified"
+    agpVersion="8.13.0"
+    buildFolder="build"
+    bootClassPath="D:\development\Android\sdk\platforms\android-34\android.jar;D:\development\Android\sdk\build-tools\35.0.0\core-lambda-stubs.jar"
+    javaSourceLevel="17"
+    compileTarget="android-34"
+    neverShrinking="true">
+  <lintOptions
+      abortOnError="true"
+      absolutePaths="true"
+      checkReleaseBuilds="true"
+      explainIssues="true"/>
+  <variant name="release"/>
+</lint-module>

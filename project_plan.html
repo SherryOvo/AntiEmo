@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmoApp - 情感与健康监测助手项目计划书</title>
+    <style>
+        :root {
+            --primary-color: #7D7AFF;
+            --secondary-color: #5AC8FA;
+            --bg-color: #f5f7fa;
+            --text-color: #333;
+            --card-bg: #ffffff;
+            --section-margin: 30px;
+        }
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        header {
+            text-align: center;
+            padding-bottom: 40px;
+            border-bottom: 2px solid var(--primary-color);
+            margin-bottom: 40px;
+        }
+        h1 {
+            color: var(--primary-color);
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        h2 {
+            border-left: 5px solid var(--secondary-color);
+            padding-left: 15px;
+            margin-top: 40px;
+            color: #2c3e50;
+        }
+        h3 {
+            color: #444;
+            margin-top: 25px;
+        }
+        .section {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: var(--section-margin);
+        }
+        .highlight {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .ai-focus {
+            background: linear-gradient(135deg, #f0f4ff 0%, #e6eaff 100%);
+            border: 1px solid #d1d9ff;
+        }
+        .架构图 {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px dashed #ccc;
+            font-family: monospace;
+            white-space: pre-wrap;
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            border: 1px solid #eee;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>EmoApp 项目计划书</h1>
+        <p>基于 AI 大模型的情感计算与个性化健康助手</p>
+    </header>
+
+    <div class="section">
+        <h2>1. 项目背景 (Project Background)</h2>
+        <p>在现代快节奏生活中，心理压力与亚健康状态日益普遍。传统的健康监测设备大多局限于生理指标（如心率、步数）的展示，缺乏对用户<strong>情绪状态</strong>的深度解读和<strong>个性化心理支持</strong>。用户面对冰冷的数据，往往不知道如何改善现状。</p>
+        <p><strong>EmoApp</strong> 旨在填补这一空白，通过可穿戴设备采集生理数据，结合<strong>情感计算</strong>算法与<strong>生成式 AI 大模型（LLM）</strong>，不仅告诉用户“不仅身体怎样”，更告诉用户“心情如何”及“该怎么做”，提供有温度、可执行的健康生活建议。</p>
+    </div>
+
+    <div class="section">
+        <h2>2. 项目目的 (Objectives)</h2>
+        <ul>
+            <li><strong>实时感知：</strong> 通过可穿戴设备（Wear OS）实时采集 ECG、PPG 等信号，计算 HRV（心率变异性）指标。</li>
+            <li><strong>情绪量化：</strong> 利用算法模型将生理数据转化为可视化的情绪状态（如平静、焦虑、愉悦）。</li>
+            <li><strong>智能干预：</strong> 核心利用 <strong>AI 大模型</strong>，针对当前生理及情绪状态，生成个性化的放松脚本、睡眠建议及饮食指导。</li>
+            <li><strong>情感连接：</strong> 建立亲友互助机制，允许用户关注伴侣或亲人的健康与情绪状态，并在异常时触发智能提醒。</li>
+        </ul>
+    </div>
+
+    <div class="section ai-focus">
+        <h2>3. AI 大模型的作用 (Role of AI Large Models)</h2>
+        <p>本项目中，AI 大模型（LLM）不仅是对话接口，更是系统的<strong>核心决策与建议引擎</strong>。</p>
+        
+        <h3>3.1 数据驱动的 Prompt Engineering</h3>
+        <p>系统不直接将原始数据丢给用户，而是构建包含以下关键指标的结构化 Prompt：</p>
+        <ul>
+            <li><strong>生理指标：</strong> HR (心率), RMSSD (副交感神经活性), SDNN (整体自主神经功能), pNN50。</li>
+            <li><strong>情绪推断：</strong> 基于 HrvCalculator 推算的情绪标签（Label）及置信度（Confidence）。</li>
+        </ul>
+        
+        <h3>3.2 结构化建议生成</h3>
+        <p>利用 DashScope (如 Qwen-Turbo/Max) 等大模型能力，输出包含五个维度的结构化健康方案：</p>
+        <ol>
+            <li><strong>放松指导：</strong> 生成可朗读的冥想/呼吸练习脚本，针对高压时刻即时干预。</li>
+            <li><strong>睡眠优化：</strong> 基于 HRV 疲劳度分析，提供具体的助眠建议（Sleep Hygiene）。</li>
+            <li><strong>心脏健康风险提示：</strong> 以非医疗、温和的口吻预警潜在风险（如心律变异性降低）。</li>
+            <li><strong>营养饮食建议：</strong> 推荐适合当前压力水平的食物（如减压食物或补能食物）。</li>
+            <li><strong>用药/生活习惯提醒：</strong> 智能化的日常健康提醒。</li>
+        </ol>
+
+        <h3>3.3 情感化交互</h3>
+        <p>模型被设定为“像 Apple Watch 健康提示一样温和、鼓励、简洁”，确保用户体验是充满关怀而非冷冰冰的诊断。</p>
+    </div>
+
+    <div class="section">
+        <h2>4. 创新点 (Innovation Points)</h2>
+        <ul>
+            <li><strong>多模态融合情感计算：</strong> 结合信号处理（R-Peak Detection, Baseline Removal）与 HRV 分析技术，实现了从生理电信号到心理情绪的映射。</li>
+            <li><strong>端云结合的 AI 架构：</strong> 本地进行实时高频信号处理与特征提取，云端大模型进行深度推理与内容生成，兼顾了实时性与智能性。</li>
+            <li><strong>莫兰迪治愈系 UI：</strong> 采用 Morandi 配色与 Glassmorphism（毛玻璃）设计语言，从视觉层面辅助用户缓解焦虑，提供高端的审美体验。</li>
+            <li><strong>社交化健康绑定：</strong> 创新的“关系绑定”功能（Partner/Relative），针对不同角色（自己/伴侣/长辈）定制差异化的预警文案与干预策略。</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>5. 技术方案 (Technical Solution)</h2>
+        
+        <h3>5.1 总体架构</h3>
+        <div class="架构图">
+[可穿戴端 (Wear OS)] 
+      ↓ (蓝牙/数据同步)
+[移动端 App (Android)]
+      ├── Core Layer
+      │     ├── Signal Processing (去基线, R波检测)
+      │     ├── HRV Engine (RMSSD, SDNN 计算)
+      │     └── Emotion Model (特征分类)
+      ├── UI Layer (Jetpack Compose)
+      │     ├── MVVM 架构 (AppViewModel)
+      │     └── Morandi Theme & Glassmorphism Components
+      └── AI Layer
+            ├── Prompt Builder (数据结构化)
+            └── DashScope Client (云端 LLM API)
+        </div>
+
+        <h3>5.2 关键技术</h3>
+        <ul>
+            <li><strong>Android Modern Development:</strong> 100% Kotlin, Jetpack Compose, Coroutines/Flow, Material3。</li>
+            <li><strong>数字信号处理 (DSP):</strong> 在移动端实现心电信号的基线漂移去除与 R 峰检测算法，计算毫秒级的 RR 间期。</li>
+            <li><strong>LLM API 集成:</strong> 使用 DashScope SDK 集成通义千问等大模型，实现流式或异步的文本生成。</li>
+            <li><strong>UI/UX:</strong> 自定义 Canvas 绘图实现实时波形显示 (EcgChart)，以及高斯模糊与透明度合成的 UI 效果。</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>6. 可行性分析 (Feasibility Analysis)</h2>
+        <table>
+            <tr>
+                <th>维度</th>
+                <th>分析</th>
+            </tr>
+            <tr>
+                <td><strong>技术可行性</strong></td>
+                <td>Android 生态成熟，Jetpack Compose 能够快速构建精美 UI；HRV 算法公开且成熟；大模型 API 调用成本低、响应快，技术链路已跑通（已实现 DashScopeClient）。</td>
+            </tr>
+            <tr>
+                <td><strong>经济可行性</strong></td>
+                <td>软件开发成本主要集中在人力，无需昂贵的专用硬件（通过标准可穿戴设备接口）；云端 API 按量付费，适合初创阶段。</td>
+            </tr>
+            <tr>
+                <td><strong>市场需求</strong></td>
+                <td>心理健康关注度逐年上升，用户对“情感计算”与“AI 陪伴”类应用接受度高，特别是具备科学数据支撑的产品。</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

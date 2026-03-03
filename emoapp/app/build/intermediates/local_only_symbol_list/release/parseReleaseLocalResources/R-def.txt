@@ -1,0 +1,9 @@
+R_DEF: Internal format may change without notice
+local
+drawable cover
+drawable ic_animal_placeholder
+drawable partner
+mipmap ic_launcher
+mipmap ic_launcher_round
+raw normal_state
+style Theme.EmoApp

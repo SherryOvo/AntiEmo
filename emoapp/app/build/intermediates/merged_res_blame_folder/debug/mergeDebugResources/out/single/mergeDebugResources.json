@@ -1,0 +1,26 @@
+[
+    {
+        "merged": "com.yijunhao.emoapp-debug-65:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.yijunhao.emoapp-main-67:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.yijunhao.emoapp-debug-65:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.yijunhao.emoapp-main-67:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "com.yijunhao.emoapp-debug-65:/raw_normal_state.gif.flat",
+        "source": "com.yijunhao.emoapp-main-67:/raw/normal_state.gif"
+    },
+    {
+        "merged": "com.yijunhao.emoapp-debug-65:/drawable_ic_animal_placeholder.xml.flat",
+        "source": "com.yijunhao.emoapp-main-67:/drawable/ic_animal_placeholder.xml"
+    },
+    {
+        "merged": "com.yijunhao.emoapp-debug-65:/drawable_cover.png.flat",
+        "source": "com.yijunhao.emoapp-main-67:/drawable/cover.png"
+    },
+    {
+        "merged": "com.yijunhao.emoapp-debug-65:/drawable_partner.gif.flat",
+        "source": "com.yijunhao.emoapp-main-67:/drawable/partner.gif"
+    }
+]

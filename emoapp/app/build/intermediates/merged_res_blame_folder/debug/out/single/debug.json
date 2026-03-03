@@ -1,0 +1,38 @@
+[
+    {
+        "merged": "com.yijunhao.emoapp-merged_res-65:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.yijunhao.emoapp-main-67:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "C:\\Users\\sherry\\.gradle\\daemon\\8.4\\com.yijunhao.emoapp-merged_res-65:\\drawable_ic_animal_placeholder.xml.flat",
+        "source": "C:\\Users\\sherry\\.gradle\\daemon\\8.4\\com.yijunhao.emoapp-main-67:\\drawable\\ic_animal_placeholder.xml"
+    },
+    {
+        "merged": "C:\\Users\\sherry\\.gradle\\daemon\\8.4\\com.yijunhao.emoapp-merged_res-65:\\drawable_cover.png.flat",
+        "source": "C:\\Users\\sherry\\.gradle\\daemon\\8.4\\com.yijunhao.emoapp-main-67:\\drawable\\cover.png"
+    },
+    {
+        "merged": "C:\\Users\\sherry\\.gradle\\daemon\\8.4\\com.yijunhao.emoapp-merged_res-65:\\raw_normal_state.gif.flat",
+        "source": "C:\\Users\\sherry\\.gradle\\daemon\\8.4\\com.yijunhao.emoapp-main-67:\\raw\\normal_state.gif"
+    },
+    {
+        "merged": "com.yijunhao.emoapp-merged_res-65:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.yijunhao.emoapp-main-67:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "C:\\Users\\sherry\\.gradle\\daemon\\8.4\\com.yijunhao.emoapp-merged_res-65:\\mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "C:\\Users\\sherry\\.gradle\\daemon\\8.4\\com.yijunhao.emoapp-main-67:\\mipmap-anydpi-v26\\ic_launcher.xml"
+    },
+    {
+        "merged": "com.yijunhao.emoapp-merged_res-65:/drawable_ic_animal_placeholder.xml.flat",
+        "source": "com.yijunhao.emoapp-main-67:/drawable/ic_animal_placeholder.xml"
+    },
+    {
+        "merged": "C:\\Users\\sherry\\.gradle\\daemon\\8.4\\com.yijunhao.emoapp-merged_res-65:\\drawable_partner.gif.flat",
+        "source": "C:\\Users\\sherry\\.gradle\\daemon\\8.4\\com.yijunhao.emoapp-main-67:\\drawable\\partner.gif"
+    },
+    {
+        "merged": "C:\\Users\\sherry\\.gradle\\daemon\\8.4\\com.yijunhao.emoapp-merged_res-65:\\mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "C:\\Users\\sherry\\.gradle\\daemon\\8.4\\com.yijunhao.emoapp-main-67:\\mipmap-anydpi-v26\\ic_launcher_round.xml"
+    }
+]

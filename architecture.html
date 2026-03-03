@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>项目技术架构全景 - EmoApp (专业版)</title>
+    <style>
+        :root {
+            --primary-bg: #ffffff;
+            --sub-bg: #fdfdfd;
+            --accent: #2563eb;
+            --text: #1e293b;
+            --secondary-text: #64748b;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--primary-bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .header {
+            width: 100%;
+            padding: 50px 0;
+            background-color: #f8fafc;
+            border-bottom: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 2.6em;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .header p {
+            margin: 12px 0 0;
+            color: var(--secondary-text);
+            font-size: 1.1em;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 1300px;
+            margin: 40px auto;
+        }
+
+        .section {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 35px;
+            margin-bottom: 50px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            border-left: 6px solid var(--accent);
+            padding-left: 20px;
+            margin-top: 0;
+            font-size: 1.9em;
+            color: #0f172a;
+            margin-bottom: 30px;
+        }
+
+        .diagram-box {
+            background: #ffffff;
+            border: 1px solid #f1f5f9;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .mermaid {
+            width: 100% !important;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .info-card {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .info-card h3 {
+            margin: 0 0 12px;
+            color: var(--accent);
+            font-size: 1.25em;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 8px;
+        }
+
+        .info-card ul {
+            padding-left: 22px;
+            margin: 0;
+            font-size: 1em;
+            color: #475569;
+        }
+
+        .info-card li {
+            margin-bottom: 8px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px;
+            color: var(--secondary-text);
+            font-size: 0.9em;
+            border-top: 1px solid var(--border);
+        }
+    </style>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'base',
+            themeVariables: {
+                primaryColor: '#ffffff',
+                primaryTextColor: '#1e293b',
+                primaryBorderColor: '#e2e8f0',
+                lineColor: '#64748b',
+                secondaryColor: '#ffffff',
+                tertiaryColor: '#ffffff',
+                clusterBkg: '#ffffff',
+                clusterBorder: '#e2e8f0',
+                fontSize: '14px',
+                fontFamily: 'PingFang SC'
+            },
+            flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' }
+        });
+    </script>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>EmoApp 源代码级架构解析全景图</h1>
+        <p>—— 博士生科研课题核心架构规划 (白底专业版) ——</p>
+    </div>
+
+    <div class="container">
+
+        <div class="section">
+            <h2>1. 移动端 (Mobile :app) 内部架构深度解构</h2>
+            <p style="color: var(--secondary-text);">基于 <code>com.yijunhao.emoapp</code> 的分层依赖与核心文件路径映射。</p>
+
+            <div class="diagram-box">
+                <pre class="mermaid">
+            flowchart TD
+                subgraph UI_Layer ["表示层 (Presentation Layer)"]
+                    direction TB
+                    Root["EmoAppRoot.kt<br/>(容器枢纽 / 路由分发)"]
+                    
+                    subgraph UI_Screens ["UI 视图集 (ui.screens)"]
+                        direction LR
+                        S1["NowScreen.kt"]
+                        S2["ImportantScreen.kt"]
+                        S3["MyScreen.kt"]
+                        S4["RecommendScreen.kt"]
+                    end
+                    
+                    subgraph VM_Group ["业务中心"]
+                        direction LR
+                        VM["AppViewModel.kt<br/>(状态机 / 业务调度流)"]
+                        Config["AppConfig.kt"]
+                    end
+                end
+
+                subgraph Core_Layer ["领域逻辑层 (Domain Logic)"]
+                    direction TB
+                    subgraph ECG_Sub ["体征采样模拟 (core.ecg)"]
+                        direction LR
+                        E1["EcgSimulator.kt"]
+                        E2["EcgSample.kt"]
+                    end
+                    
+                    subgraph Emotion_Sub ["情感解析内核 (core.emotion)"]
+                        direction LR
+                        Em1["EmotionModel.kt"]
+                        Em2["EmotionState.kt"]
+                    end
+                    
+                    subgraph LLM_Sub ["大模型交互建议 (core.llm)"]
+                        direction LR
+                        L1["LlmConfig.kt"]
+                        L2["LlmRecommendationState.kt"]
+                    end
+                end
+
+                subgraph Infrastructure ["基础设施层"]
+                    direction LR
+                    Net["OkHttp 3 / 网络"]
+                    Ser["Kotlinx Serialization"]
+                    Nav["Navigation Compose"]
+                end
+
+                Root --> Nav
+                Nav --> UI_Screens
+                UI_Screens --> VM_Group
+                VM_Group --> ECG_Sub
+                VM_Group --> Emotion_Sub
+                VM_Group --> LLM_Sub
+                VM_Group <--> Net
+                VM_Group <--> Ser
+            </pre>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>2. 穿戴端 (Wear :emowear) 架构体系</h2>
+            <p style="color: var(--secondary-text);">基于 <code>com.yijunhao.emowear</code> 的轻量化边缘计算结构。</p>
+
+            <div class="diagram-box">
+                <pre class="mermaid">
+            flowchart TD
+                subgraph Wear_App ["Wear OS 系统宿主"]
+                    W_Act["MainActivity.kt<br/>(穿戴应用入口)"]
+                    
+                    subgraph Wear_Views ["边缘渲染层 (presentation)"]
+                        W_Overview["OverviewScreen.kt<br/>(多维数据聚合)"]
+                        W_Theme["Theme.kt (主题内核)"]
+                    end
+                end
+
+                subgraph Wear_Sync ["跨端同步总线"]
+                    Data_API["DataClient (高可靠状态同步)"]
+                    Msg_API["MessageClient (低延迟交互事件)"]
+                end
+
+                W_Act --> W_Theme
+                W_Theme --> W_Overview
+                W_Overview <== "分布式数据同步" ==> Data_API
+                W_Overview <== "实时响应流" ==> Msg_API
+            </pre>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>3. 全链路数据交互流 (Data Orchestration)</h2>
+            <div class="diagram-box">
+                <pre class="mermaid">
+            flowchart LR
+                subgraph Mobile_Node [":app 核心节点"]
+                    M_VM["AppViewModel"]
+                    M_Core["算法内核 (ECG/Emotion)"]
+                end
+
+                subgraph Sync_Bus ["谷歌穿戴通信总线 (GMS)"]
+                    Bus_Data["Data Layer (数据对齐)"]
+                    Bus_Msg["Message Layer (指令推送)"]
+                end
+
+                subgraph Wear_Node [":emowear 采样节点"]
+                    W_Overview["OverviewScreen"]
+                    W_Sensing["传感器采样集成"]
+                end
+
+                M_Core --> M_VM
+                M_VM <== "持久化同步" ==> Bus_Data
+                M_VM <== "低延迟消息" ==> Bus_Msg
+                
+                Bus_Data <== "状态订阅" ==> W_Overview
+                Bus_Msg <== "震动与反馈" ==> W_Overview
+                W_Sensing --> W_Overview
+            </pre>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>4. 工程代码概览与技术亮点</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>视图与交互引擎</h3>
+                    <ul>
+                        <li><code>NowScreen.kt</code>: 动态生理数据实时渲染。</li>
+                        <li><code>AppViewModel.kt</code>: 承载核心业务流转，代码量 > 13,000 行。</li>
+                        <li><strong>Compose Navigation</strong>: 实现解耦的声明式路由。</li>
+                    </ul>
+                </div>
+                <div class="file-card info-card">
+                    <h3>核心算法逻辑</h3>
+                    <ul>
+                        <li><code>EcgSimulator.kt</code>: 仿真生成的生理信号算法。</li>
+                        <li><code>EmotionModel.kt</code>: 计算情感维度的核心业务模型。</li>
+                        <li><strong>LLM Recommendation</strong>: 融合大模型本地化建议策略。</li>
+                    </ul>
+                </div>
+                <div class="file-card info-card">
+                    <h3>基础设施选型</h3>
+                    <ul>
+                        <li><strong>Kotlin Coroutines</strong>: 异步任务全链路非阻塞处理。</li>
+                        <li><strong>Kotlinx Serialization</strong>: 相比 Gson 有 30% 以上的序列化性能提升。</li>
+                        <li><strong>Wearable DataLayer</strong>: 保证了弱网环境下的数据最终一致性。</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        &copy; 2026 EmoApp 系统设计委员会 | 源代码级架构白皮书
+    </div>
+
+</body>
+
+</html>

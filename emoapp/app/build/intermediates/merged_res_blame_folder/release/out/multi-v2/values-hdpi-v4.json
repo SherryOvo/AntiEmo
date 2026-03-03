@@ -1,0 +1,20 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.yijunhao.emoapp-mergeReleaseResources-59:/values-hdpi-v4/values-hdpi-v4.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\sherry\\.gradle\\caches\\transforms-3\\dc8c2c75c82305cf83805853c17e2065\\transformed\\appcompat-1.6.1\\res\\values-hdpi-v4\\values-hdpi-v4.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endLines": "6",
+                        "endColumns": "13",
+                        "endOffsets": "327"
+                    }
+                }
+            ]
+        }
+    ]
+}
